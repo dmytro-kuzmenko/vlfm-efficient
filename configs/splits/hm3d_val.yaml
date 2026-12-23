@@ -1,0 +1,4 @@
+# Full HM3D validation (Table 5).
+dataset: hm3d
+split: val
+episodes: 2000

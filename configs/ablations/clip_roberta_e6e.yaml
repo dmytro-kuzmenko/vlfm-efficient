@@ -1,0 +1,21 @@
+# HM3D val-mini ablation, Table 2.
+name: clip_roberta_e6e
+vlm:
+  backend: hybrid
+  model: ViT-B-32
+  pretrained: laion2b_s34b_b79k
+  port: 12182
+  text_encoder: roberta-base
+  projection: ""  # Seeded, untrained fallback. Supply a [512, 768] .npy matrix if available.
+detector:
+  model: yolov7-e6e
+  grounding_dino: false
+  threshold: 0.8
+  port: 12184
+segmentation:
+  checkpoint: data/mobile_sam.pt
+  port: 12183
+vqa:
+  enabled: false
+  model: qnguyen3/nanoLLaVA
+  port: 12185

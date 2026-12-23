@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlfm-efficient"
+version = "0.1.0"
+description = "Lightweight, VLFM-compatible perception and ObjectNav evaluation"
+authors = [{name = "Dmytro Kuzmenko"}]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "Pillow>=9.3", "PyYAML>=6"]
+
+[project.optional-dependencies]
+gpu = [
+  "torch>=2.1,<2.6", "torchvision>=0.16,<0.21", "open-clip-torch==2.26.1",
+  "numpy<2", "opencv-python>=4.7,<4.12", "timm>=0.9,<1", "seaborn", "scipy", "setuptools<81",
+  "transformers==4.41.2", "huggingface-hub>=0.23,<1",
+  "mobile_sam @ git+https://github.com/ChaoningZhang/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2",
+]
+vqa = ["torch>=2.1,<2.6", "torchvision>=0.16,<0.21", "accelerate>=0.29,<1",
+       "transformers==4.41.2", "einops", "sentencepiece", "timm>=0.9,<1"]
+blip2 = ["salesforce-lavis==1.0.2", "transformers==4.26.0", "numpy<2", "torch<2.6"]
+dev = ["pytest>=7", "ruff==0.14.5"]
+
+[project.scripts]
+vlfm-serve = "vlfm_efficient.serving.runtime:serve_cli"
+
+[tool.setuptools.data-files]
+"share/vlfm-efficient/configs" = ["configs/*.yaml"]
+"share/vlfm-efficient/configs/ablations" = ["configs/ablations/*.yaml"]
+"share/vlfm-efficient/configs/splits" = ["configs/splits/*.yaml"]
+"share/vlfm-efficient/configs/habitat" = ["configs/habitat/*.yaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

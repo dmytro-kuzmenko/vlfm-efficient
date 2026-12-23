@@ -1,0 +1,6 @@
+# Experimental future work. MP3D was not evaluated in the paper.
+# Non-COCO-80 targets require another detector. Episode count is a trial limit.
+dataset: mp3d
+split: val
+experimental: true
+episodes: 10

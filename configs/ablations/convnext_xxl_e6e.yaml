@@ -1,0 +1,19 @@
+# HM3D val-mini ablation, Table 2.
+name: convnext_xxl_e6e
+vlm:
+  backend: openclip
+  model: convnext_xxlarge
+  pretrained: laion2b_s34b_b82k_augreg
+  port: 12182
+detector:
+  model: yolov7-e6e
+  grounding_dino: false
+  threshold: 0.8
+  port: 12184
+segmentation:
+  checkpoint: data/mobile_sam.pt
+  port: 12183
+vqa:
+  enabled: false
+  model: qnguyen3/nanoLLaVA
+  port: 12185

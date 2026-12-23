@@ -1,0 +1,5 @@
+# HM3D ObjectNav v1 val-mini (Tables 2-4).
+dataset: hm3d
+split: val_mini
+episodes: 30
+scenes: 2
