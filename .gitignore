@@ -34,3 +34,6 @@ third_party/
 .vscode/
 .idea/
 .DS_Store
+website/node_modules/
+website/build/
+website/.docusaurus/
